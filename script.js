@@ -155,10 +155,12 @@
       title: 'Java API Automation Framework',
       primaryLabel: 'Open Repository ↗',
       primaryUrl: 'https://github.com/sksharma903231/java-api-automation-framework',
+      reportLabel: 'Live Allure Report ↗',
+      reportUrl: 'https://sksharma903231.github.io/java-api-automation-framework/',
       secondaryLabel: 'View CI Workflow ↗',
       secondaryUrl: 'https://github.com/sksharma903231/java-api-automation-framework/actions/workflows/api-tests.yml',
       tabLabels: {
-        scope: 'Scope & Testing',
+        scope: 'Scope & Challenges',
         architecture: 'Architecture',
         ci: 'CI & Commands'
       },
@@ -166,7 +168,7 @@
         scope: [
           {
             heading: 'What It Tests',
-            text: 'Validates REST endpoints for authentication, users, products, and shopping carts using REST Assured and TestNG.',
+            text: 'Validates REST endpoints for authentication, users, products, and shopping carts using REST Assured and TestNG (115 offline mock tests + 49 live integration & contract tests).',
             list: [
               'AuthServiceTest: login token generation, valid/invalid credential handling',
               'UserServiceTest & ProductServiceTest: CRUD queries, pagination, boundary IDs via JSON @DataProvider',
@@ -175,8 +177,12 @@
             ]
           },
           {
-            heading: 'Design Choices',
-            text: 'Separates HTTP setup, Java POJO models, service wrappers, and test assertions so endpoint changes only touch one layer.'
+            heading: 'Engineering Challenges Solved',
+            list: [
+              'Separated deterministic local tests (-Poffline via LocalHttpTestServer) from live DummyJSON integration tests (-Pintegration) so CI pushes never fail on third-party rate limits',
+              'Built SensitiveDataRedactionFilter to mask passwords and Bearer tokens in Allure/Log4j logs',
+              'Enforced host allowlisting and stateless RequestSpecification factories for safe parallel execution'
+            ]
           }
         ],
         architecture: [
@@ -189,6 +195,7 @@
               '│   ├── RequestSpecFactory.java\n' +
               '│   ├── ResponseSpecFactory.java\n' +
               '│   └── ApiClient.java\n' +
+              '├── filters/SensitiveDataRedactionFilter.java\n' +
               '├── models/{auth,users,products,carts}/*.java\n' +
               '└── services/{Auth,User,Product,Cart}Service.java\n\n' +
               'src/test/java/com/sksharma/api/tests/\n' +
@@ -201,15 +208,14 @@
           {
             heading: 'GitHub Actions (api-tests.yml)',
             list: [
-              'Triggers on push and pull_request to main / master (plus manual workflow_dispatch)',
-              'Sets up JDK 21 and executes Maven test profiles',
-              'Generates Allure HTML report and uploads Surefire logs + Allure artifacts',
-              'Runs OWASP Dependency-Check vulnerability scan job'
+              'Runs deterministic -Poffline suite on every push/PR (plus workflow_dispatch for integration or all)',
+              'Generates Allure HTML report via mvn allure:report',
+              'Auto-publishes the latest Allure Report to GitHub Pages'
             ]
           },
           {
             heading: 'Local Execution',
-            code: 'mvn test\nmvn allure:serve'
+            code: 'mvn clean test -Poffline\nmvn clean test -Pintegration\nmvn allure:serve'
           }
         ]
       }
@@ -219,28 +225,33 @@
       title: 'E-Commerce UI Automation (Decathlon India)',
       primaryLabel: 'Open Repository ↗',
       primaryUrl: 'https://github.com/sksharma903231/ecommerce-ui-automation',
+      reportLabel: 'Live ExtentReport ↗',
+      reportUrl: 'https://sksharma903231.github.io/ecommerce-ui-automation/',
       secondaryLabel: 'View CI Workflow ↗',
       secondaryUrl: 'https://github.com/sksharma903231/ecommerce-ui-automation/actions/workflows/selenium-tests.yml',
       tabLabels: {
-        scope: 'Scope & Testing',
+        scope: 'Scope & Challenges',
         architecture: 'Architecture',
         ci: 'CI & Commands'
       },
       tabs: {
         scope: [
           {
-            heading: '9 Product-Discovery Scenarios',
+            heading: '9 Product-Discovery Scenarios (11 TestNG Runs)',
             text: 'Automates high-value storefront discovery workflows on Decathlon India without relying on brittle sleeps.',
             list: [
-              'Keyword search and empty/no-results state validation',
-              'Brand and gender facet filtering',
-              'Category navigation and product listing verification',
-              'Price sorting workflows and product detail navigation'
+              'Keyword search, DataProvider query variations, and no-results state validation',
+              'Brand (Adidas) and gender (Men) facet filtering plus filter reset verification',
+              'Category navigation (Men -> Running Shoes), PDP price/title parity, browser back/refresh/forward, and price sorting'
             ]
           },
           {
-            heading: 'Stability & Reporting',
-            text: 'Uses explicit WebDriverWait helpers in BasePage, ThreadLocal<WebDriver> in DriverFactory, and captures failure screenshots directly into ExtentReports HTML.'
+            heading: 'Flakiness & Live-Site Challenges Solved',
+            list: [
+              'Prevented StaleElementReferenceException on SPA rerenders by extracting listing card snapshots via JS in productResults() and using elementFromPoint unobstructed checks',
+              'Fixed substring facet matching bug ("women".contains("men")) using word-boundary regex matching in selectFacet()',
+              'Handled single live multi-variant SKU price anomalies in price-sort assertions while still enforcing sort direction'
+            ]
           }
         ],
         architecture: [
@@ -250,29 +261,30 @@
               'src/main/java/com/sksharma/automation/\n' +
               '├── config/ConfigReader.java\n' +
               '├── driver/DriverFactory.java       (ThreadLocal<WebDriver>)\n' +
-              '├── pages/BasePage.java             (explicit WebDriverWait helpers)\n' +
+              '├── factory/MethodFactory.java      (explicit wait helpers)\n' +
+              '├── pages/BasePage.java\n' +
               '└── applications/decathlon/\n' +
               '    ├── elements/DecathlonSearchElements.java\n' +
               '    └── pages/Decathlon{Home,Search,Product}Page.java\n\n' +
               'src/test/java/com/sksharma/automation/\n' +
               '├── tests/decathlon/DecathlonSearchTest.java\n' +
               '├── dataproviders/DecathlonSearchData.java\n' +
-              '└── listeners/ExtentReportListener.java'
+              '├── listeners/ExtentReportListener.java\n' +
+              '└── resources/testng.xml'
           }
         ],
         ci: [
           {
             heading: 'GitHub Actions (selenium-tests.yml)',
             list: [
-              'Runs on ubuntu-latest with Temurin JDK 21 and Maven cache',
-              'Provisions Chrome via browser-actions/setup-chrome@v1',
-              'Executes headless Chrome regression suite (15-min timeout)',
-              'Uploads target/surefire-reports/ and ExtentReports HTML as CI artifacts'
+              'Runs on ubuntu-latest with Temurin JDK 21 and headless Chrome',
+              'Uploads Surefire output, ExtentReports HTML, and failure screenshots as CI artifacts',
+              'Auto-publishes the latest ExtentReport HTML to GitHub Pages'
             ]
           },
           {
             heading: 'Local Execution',
-            code: 'mvn test\nmvn --batch-mode -Dbrowser=chrome -Dheadless=true test'
+            code: 'mvn test\nmvn test -Dheadless=true\nmvn test -Dgroups=search -Dheadless=true'
           }
         ]
       }
@@ -350,16 +362,21 @@
         scope: [
           {
             heading: 'Salesforce Manage My Sales (MMS) — Opportunity Module',
-            text: 'Started in manual, functional, and regression QA before moving into maintaining and extending the team’s Java + Selenium WebDriver automation suite.',
+            text: 'Progressed from manual, functional, and regression QA into maintaining and extending the team’s Java + Selenium WebDriver automation suite.',
             list: [
-              'Update existing test methods, page-level files, execution flows, and dynamic XPath locators when UI or business rules change',
+              'Update existing test methods, page-level files, execution flows, and resilient relative XPath locators for Salesforce UI changes and dynamic DOM states',
               'Debug failing scripts locally in Eclipse, commit changes via Git, and trigger Azure DevOps Pipelines for scheduled and regression runs',
-              'Inspect pipeline logs to distinguish flaky locators or timing issues from real application defects and verify fixes on reruns'
+              'Inspect pipeline logs to isolate locator/synchronization issues from application bugs, resolve script defects, and verify stability on reruns'
             ]
           },
           {
-            heading: 'GenAI Integration Testing (Word & PowerPoint)',
-            text: 'Design requirement-based prompt scenarios, validate generated outputs against acceptance criteria, and log reproducible defects with evidence.'
+            heading: 'Enterprise GenAI QA (Word & PowerPoint Integration)',
+            text: 'Tested a Generative AI integration inside Microsoft Word and PowerPoint where output behavior is non-deterministic:',
+            list: [
+              'Designed requirement-based prompt test matrices covering positive, formatting, edge-case, and ambiguous inputs',
+              'Validated generated content accuracy, layout consistency, and guardrails against expected criteria',
+              'Logged reproducible Jira defects with prompt inputs, expected behavior, and output screenshots/evidence'
+            ]
           }
         ],
         architecture: [
@@ -395,6 +412,7 @@
   var drawerTitle = document.getElementById('drawer-title');
   var drawerBody = document.getElementById('drawer-body');
   var drawerPrimary = document.getElementById('drawer-primary-link');
+  var drawerReport = document.getElementById('drawer-report-link');
   var drawerSecondary = document.getElementById('drawer-secondary-link');
   var drawerTabs = document.querySelectorAll('.drawer-tab');
 
@@ -470,6 +488,15 @@
     drawerTitle.textContent = item.title;
     drawerPrimary.textContent = item.primaryLabel;
     drawerPrimary.href = item.primaryUrl;
+    if (drawerReport) {
+      if (item.reportUrl) {
+        drawerReport.textContent = item.reportLabel || 'Live Report ↗';
+        drawerReport.href = item.reportUrl;
+        drawerReport.hidden = false;
+      } else {
+        drawerReport.hidden = true;
+      }
+    }
     drawerSecondary.textContent = item.secondaryLabel;
     drawerSecondary.href = item.secondaryUrl;
 

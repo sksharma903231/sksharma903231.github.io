@@ -1067,8 +1067,16 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
   padding-top: 10px;
   border-top: 1px solid var(--border);
+}
+
+.tile-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .inspect-link {
@@ -1078,12 +1086,16 @@ a {
 }
 
 .ext-link {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-soft);
   padding: 2px 6px;
   border-radius: 4px;
   transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ext-report {
+  color: var(--accent);
 }
 
 .ext-link:hover {
