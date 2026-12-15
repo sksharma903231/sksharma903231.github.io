@@ -2,9 +2,16 @@
   var root = document.documentElement;
   var themeToggle = document.getElementById('theme-toggle');
 
+  var themeLabel = themeToggle ? themeToggle.querySelector('.theme-label') : null;
+
   function syncThemeLabel() {
     if (!themeToggle) return;
-    themeToggle.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+    var text = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+    if (themeLabel) {
+      themeLabel.textContent = text;
+    } else {
+      themeToggle.textContent = text;
+    }
   }
 
   syncThemeLabel();
@@ -22,6 +29,50 @@
       } catch (e) {}
       syncThemeLabel();
     });
+  }
+
+  /* Subtle mouse-tracking spotlight highlight on cards */
+  document.querySelectorAll('.spotlight-card').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  /* Active nav pill highlight on scroll */
+  var navLinks = Array.from(document.querySelectorAll('.nav-pill[href^="#"]'));
+  var navSections = navLinks
+    .map(function (link) {
+      return document.querySelector(link.getAttribute('href'));
+    })
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && navSections.length > 0) {
+    var navObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var targetHash = '#' + entry.target.id;
+          navLinks.forEach(function (link) {
+            link.classList.toggle('is-active', link.getAttribute('href') === targetHash);
+          });
+        });
+      },
+      { rootMargin: '-20% 0px -65% 0px' }
+    );
+
+    navSections.forEach(function (sec) {
+      navObserver.observe(sec);
+    });
+
+    window.addEventListener('scroll', function () {
+      if (window.scrollY < 80) {
+        navLinks.forEach(function (link) {
+          link.classList.remove('is-active');
+        });
+      }
+    }, { passive: true });
   }
 
   /* Graceful fallback if CI badge SVG cannot load offline */
@@ -45,6 +96,7 @@
         btn.classList.toggle('is-active', btn === button);
       });
       projectTiles.forEach(function (tile) {
+        tile.classList.remove('anim-in');
         tile.hidden = target !== 'all' && tile.getAttribute('data-category') !== target;
       });
     });
@@ -76,17 +128,18 @@
   }
 
   document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
-    var originalText = btn.textContent.trim();
+    var labelTarget = btn.querySelector('span') || btn;
+    var originalText = labelTarget.textContent.trim();
     var resetTimer = null;
 
     btn.addEventListener('click', function () {
       var email = btn.getAttribute('data-copy-email');
       copyText(email)
         .then(function () {
-          btn.textContent = 'Copied';
+          labelTarget.textContent = 'Copied';
           clearTimeout(resetTimer);
           resetTimer = setTimeout(function () {
-            btn.textContent = originalText;
+            labelTarget.textContent = originalText;
           }, 1800);
         })
         .catch(function () {

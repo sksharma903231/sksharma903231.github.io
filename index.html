@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sumit Kumar Sharma — QA Automation Engineer (SDET)</title>
   <meta name="description" content="Modular SDET portfolio of Sumit Kumar Sharma — Java, Selenium WebDriver, REST Assured API automation, Linux, and CI/CD pipelines.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23141416'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='600' fill='%23f7f7f5'%3ESS%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='%23ffffff'%3ESS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
@@ -21,17 +21,30 @@
   </script>
 </head>
 <body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand mono">sumit.sharma</a>
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Sumit <span class="brand-surname">Sharma</span></span>
+      </a>
       <nav class="topnav" aria-label="Primary navigation">
-        <a href="#work">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#stack">Stack</a>
-        <a href="#contact">Contact</a>
-        <button type="button" id="theme-toggle" class="theme-btn mono" aria-label="Toggle color theme">Dark</button>
+        <a href="#work" class="nav-pill">Experience</a>
+        <a href="#projects" class="nav-pill">Projects</a>
+        <a href="#stack" class="nav-pill nav-hide-xs">Stack</a>
+        <a href="#contact" class="nav-pill">Contact</a>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle color theme">
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label">Dark</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -39,33 +52,73 @@
   <main id="main" class="container bento-wrap">
     <!-- Row 1: Identity + Live CI Status -->
     <section id="top" class="bento-grid" aria-label="Overview">
-      <article class="card span-8 identity-card">
+      <article class="card span-8 identity-card spotlight-card anim-in" style="--delay: 0ms;">
+        <!-- Subtle architectural pipeline SVG backdrop -->
+        <svg class="hero-graphic" viewBox="0 0 260 150" fill="none" aria-hidden="true">
+          <path d="M20 110 C 70 110, 75 45, 130 45 C 185 45, 190 95, 240 95" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path d="M40 35 L 130 45 L 215 30" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+          <circle cx="20" cy="110" r="5" fill="currentColor" opacity="0.22"/>
+          <circle cx="130" cy="45" r="6" fill="currentColor" opacity="0.3"/>
+          <circle cx="240" cy="95" r="5" fill="currentColor" opacity="0.22"/>
+          <rect x="195" y="18" width="44" height="22" rx="6" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+          <path d="M208 29 l4 4 l9 -9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+        </svg>
+
         <div class="card-top-meta">
-          <span class="mono meta-pill">Hyderabad, India &middot; 2+ YOE</span>
-          <span class="mono status-text">Open to QA Automation / SDET roles</span>
+          <span class="meta-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Hyderabad, India &middot; 2+ YOE
+          </span>
+          <span class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to QA Automation / SDET roles
+          </span>
         </div>
+
         <div class="identity-body">
           <h1>Sumit Kumar Sharma</h1>
           <p class="role-line">QA Automation Engineer (SDET) &mdash; Java, Selenium WebDriver, REST Assured &amp; CI/CD</p>
+          <div class="company-badge">
+            <svg class="accenture-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M5 3.5L19.5 12L5 20.5V16.6L13.1 12L5 7.4V3.5Z"/>
+            </svg>
+            <span><strong>Accenture</strong> &middot; Packaged App Development Associate (QA Engineering)</span>
+          </div>
           <p class="pitch">
-            At Accenture maintaining Salesforce CRM test automation and debugging Azure DevOps pipelines, alongside modular public suites for API contract validation, Selenium POM, and Linux shell tooling.
+            Working on the QA engineering side for Salesforce CRM modules&mdash;maintaining Java &amp; Selenium automation, debugging Azure DevOps pipelines, and building modular public suites for API contract validation, Selenium POM, and Linux shell tooling.
           </p>
         </div>
+
         <div class="action-row">
-          <a class="btn btn-primary" href="assets/Sumit_Kumar_Sharma_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-          <a class="btn btn-secondary" href="https://github.com/sksharma903231" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-secondary" href="https://www.linkedin.com/in/sumit-sharma-937047272/" target="_blank" rel="noopener">LinkedIn</a>
-          <button type="button" class="btn btn-ghost" data-copy-email="sksharma9.03.2.31@gmail.com">Copy Email</button>
+          <a class="btn btn-primary" href="assets/Sumit_Kumar_Sharma_Resume.pdf" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Resume (PDF)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/sksharma903231" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/sumit-sharma-937047272/" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <button type="button" class="btn btn-ghost" data-copy-email="sksharma9.03.2.31@gmail.com">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Email</span>
+          </button>
         </div>
       </article>
 
-      <aside class="card span-4 ci-card" aria-label="Live CI pipeline status">
-        <div class="card-kicker mono">CI Pipelines &middot; GitHub Actions</div>
+      <aside class="card span-4 ci-card spotlight-card anim-in" style="--delay: 70ms;" aria-label="Live CI pipeline status">
+        <div class="card-kicker-row">
+          <span class="card-kicker">CI Pipelines</span>
+          <span class="mono kicker-sub">GitHub Actions</span>
+        </div>
         <ul class="ci-list">
           <li class="ci-row">
             <div class="ci-info">
-              <a href="https://github.com/sksharma903231/java-api-automation-framework/actions/workflows/api-tests.yml" target="_blank" rel="noopener" class="ci-name mono">api-automation</a>
-              <span class="ci-sub">Java 21 &middot; REST Assured &middot; Allure</span>
+              <a href="https://github.com/sksharma903231/java-api-automation-framework/actions/workflows/api-tests.yml" target="_blank" rel="noopener" class="ci-name">api-automation</a>
+              <span class="ci-sub">Java 21 &middot; REST Assured</span>
             </div>
             <a href="https://github.com/sksharma903231/java-api-automation-framework/actions/workflows/api-tests.yml" target="_blank" rel="noopener" class="ci-badge-link" aria-label="API Regression Suite workflow status">
               <img src="https://github.com/sksharma903231/java-api-automation-framework/actions/workflows/api-tests.yml/badge.svg" alt="API Regression Suite CI" class="ci-badge" loading="lazy">
@@ -73,7 +126,7 @@
           </li>
           <li class="ci-row">
             <div class="ci-info">
-              <a href="https://github.com/sksharma903231/ecommerce-ui-automation/actions/workflows/selenium-tests.yml" target="_blank" rel="noopener" class="ci-name mono">ecommerce-ui</a>
+              <a href="https://github.com/sksharma903231/ecommerce-ui-automation/actions/workflows/selenium-tests.yml" target="_blank" rel="noopener" class="ci-name">ecommerce-ui</a>
               <span class="ci-sub">Selenium &middot; Headless Chrome</span>
             </div>
             <a href="https://github.com/sksharma903231/ecommerce-ui-automation/actions/workflows/selenium-tests.yml" target="_blank" rel="noopener" class="ci-badge-link" aria-label="Decathlon UI automation workflow status">
@@ -82,68 +135,103 @@
           </li>
           <li class="ci-row">
             <div class="ci-info">
-              <a href="https://github.com/sksharma903231/linux-system-utilities/actions/workflows/ci.yml" target="_blank" rel="noopener" class="ci-name mono">linux-utilities</a>
-              <span class="ci-sub">Bash &middot; ShellCheck &middot; Tests</span>
+              <a href="https://github.com/sksharma903231/linux-system-utilities/actions/workflows/ci.yml" target="_blank" rel="noopener" class="ci-name">linux-utilities</a>
+              <span class="ci-sub">Bash &middot; ShellCheck</span>
             </div>
             <a href="https://github.com/sksharma903231/linux-system-utilities/actions/workflows/ci.yml" target="_blank" rel="noopener" class="ci-badge-link" aria-label="Linux Utilities CI workflow status">
               <img src="https://github.com/sksharma903231/linux-system-utilities/actions/workflows/ci.yml/badge.svg" alt="Linux Utilities CI" class="ci-badge" loading="lazy">
             </a>
           </li>
         </ul>
-        <p class="ci-foot mono">Live workflow badges from GitHub Actions</p>
+        <p class="ci-foot">Live workflow badges from GitHub Actions</p>
       </aside>
     </section>
 
     <!-- Row 2: Experience + Education & Certs -->
     <section id="work" class="bento-grid" aria-label="Experience and credentials">
-      <article class="card span-7 exp-card">
+      <article class="card span-7 exp-card spotlight-card anim-in" style="--delay: 120ms;">
         <div class="card-head-split">
           <div>
-            <div class="card-kicker mono">Experience &middot; Oct 2024 &ndash; Present</div>
-            <h2>Accenture</h2>
-            <p class="muted-sub">Packaged App Development Associate &middot; Salesforce MMS (Opportunity Module)</p>
+            <div class="card-kicker-inline">Experience &middot; Oct 2024 &ndash; Present</div>
+            <h2 class="company-heading">
+              <svg class="accenture-logo accenture-logo-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 3.5L19.5 12L5 20.5V16.6L13.1 12L5 7.4V3.5Z"/>
+              </svg>
+              <span>Accenture</span>
+            </h2>
+            <p class="muted-sub">Packaged App Development Associate (QA Engineering) &middot; Salesforce MMS (Opportunity Module)</p>
           </div>
-          <button type="button" class="inspect-btn mono" data-open-drawer="accenture">Role details &rarr;</button>
+          <button type="button" class="inspect-btn" data-open-drawer="accenture">Role details &rarr;</button>
         </div>
 
         <div class="pillar-grid">
           <div class="pillar">
-            <span class="pillar-title">UI Script Maintenance</span>
+            <div class="pillar-head">
+              <span class="pillar-icon icon-teal" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <span class="pillar-title">Selenium Scripts</span>
+            </div>
             <p>Update Java/Selenium scripts, page files &amp; dynamic XPaths across Salesforce releases.</p>
           </div>
           <div class="pillar">
-            <span class="pillar-title">Azure DevOps &amp; Jira</span>
+            <div class="pillar-head">
+              <span class="pillar-icon icon-blue" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <span class="pillar-title">Azure DevOps &amp; Jira</span>
+            </div>
             <p>Run CI regression pipelines, triage log failures, manage Azure Test Plans &amp; Jira defects.</p>
           </div>
           <div class="pillar">
-            <span class="pillar-title">GenAI Office QA</span>
+            <div class="pillar-head">
+              <span class="pillar-icon icon-amber" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></svg>
+              </span>
+              <span class="pillar-title">GenAI Office QA</span>
+            </div>
             <p>Validate Word &amp; PowerPoint GenAI prompts, outputs, and evidence-backed bug reports.</p>
           </div>
         </div>
       </article>
 
-      <article class="card span-5 cred-card">
-        <div class="card-kicker mono">Education &amp; Certifications</div>
+      <article class="card span-5 cred-card spotlight-card anim-in" style="--delay: 160ms;">
+        <div class="card-kicker-inline">Education &amp; Certifications</div>
         <div class="cred-block">
           <div class="cred-row">
-            <div>
-              <strong>B.Tech CSE (AI &amp; ML)</strong>
-              <p class="muted-sub">CMR Engineering College &middot; First Class with Distinction</p>
+            <div class="cred-with-icon">
+              <span class="cred-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+              <div>
+                <strong>B.Tech CSE (AI &amp; ML)</strong>
+                <p class="muted-sub">CMR Engineering College &middot; First Class with Distinction</p>
+              </div>
             </div>
             <span class="mono cred-meta">8.02 CGPA</span>
           </div>
           <div class="cred-divider"></div>
           <div class="cred-row">
-            <div>
-              <strong>Introduction to Linux (LFS101)</strong>
-              <p class="muted-sub">The Linux Foundation &middot; Dec 2026</p>
+            <div class="cred-with-icon">
+              <span class="cred-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+              </span>
+              <div>
+                <strong>Introduction to Linux (LFS101)</strong>
+                <p class="muted-sub">The Linux Foundation &middot; Dec 2026</p>
+              </div>
             </div>
             <span class="mono cred-meta">LF-dy6i8bqwkn</span>
           </div>
           <div class="cred-row">
-            <div>
-              <strong>Test Automation Foundations</strong>
-              <p class="muted-sub">LinkedIn Learning &middot; Dec 2026</p>
+            <div class="cred-with-icon">
+              <span class="cred-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <div>
+                <strong>Test Automation Foundations</strong>
+                <p class="muted-sub">LinkedIn Learning &middot; Dec 2026</p>
+              </div>
             </div>
             <span class="mono cred-meta">Verified</span>
           </div>
@@ -155,7 +243,7 @@
     <section id="projects" class="section-block" aria-label="Projects">
       <div class="section-bar">
         <div class="section-title-group">
-          <h2 class="section-label mono">Selected Projects</h2>
+          <h2 class="section-label">Selected Projects</h2>
           <span class="section-hint">Click any card to inspect architecture, coverage &amp; CI</span>
         </div>
         <div class="filter-bar" role="group" aria-label="Filter projects by domain">
@@ -167,66 +255,99 @@
       </div>
 
       <div class="bento-grid projects-grid">
-        <article class="card span-4 project-tile" data-category="api" data-open-drawer="api" tabindex="0" role="button" aria-label="Inspect Java API Automation Framework">
+        <!-- Project 1: API -->
+        <article class="card span-4 project-tile theme-api spotlight-card anim-in" style="--delay: 200ms;" data-category="api" data-open-drawer="api" tabindex="0" role="button" aria-label="Inspect Java API Automation Framework">
+          <div class="tile-preview visual-api" aria-hidden="true">
+            <div class="preview-row">
+              <span class="mono preview-cmd"><span class="method-pill">POST</span> /auth/login</span>
+              <span class="mono pass-pill">200 OK</span>
+            </div>
+            <div class="preview-sub mono">
+              <span>Auth &middot; Users &middot; Products &middot; Carts</span>
+              <span class="preview-check">&#10003; JSON Schema</span>
+            </div>
+          </div>
           <div class="tile-top">
-            <span class="mono domain-tag">API &middot; Java 21</span>
-            <span class="mono arrow-cue">&rarr;</span>
+            <span class="domain-tag tag-api">API &middot; Java 21</span>
+            <span class="arrow-cue">&rarr;</span>
           </div>
           <h3>Java API Automation Framework</h3>
           <p class="tile-desc">
             Modular REST Assured &amp; TestNG suite covering auth, users, products &amp; carts with POJOs, JSON Schema validation, and Allure reporting.
           </p>
-          <div class="tag-row mono">
+          <div class="tag-row">
             <span>REST Assured</span>
             <span>TestNG</span>
             <span>JSON Schema</span>
             <span>Allure</span>
           </div>
           <div class="tile-foot">
-            <span class="inspect-link mono">Inspect architecture</span>
-            <a href="https://github.com/sksharma903231/java-api-automation-framework" target="_blank" rel="noopener" class="ext-link mono" data-stop-drawer>Repo &#8599;</a>
+            <span class="inspect-link">Inspect architecture</span>
+            <a href="https://github.com/sksharma903231/java-api-automation-framework" target="_blank" rel="noopener" class="ext-link" data-stop-drawer>Repo &#8599;</a>
           </div>
         </article>
 
-        <article class="card span-4 project-tile" data-category="ui" data-open-drawer="ui" tabindex="0" role="button" aria-label="Inspect E-Commerce UI Automation">
+        <!-- Project 2: UI -->
+        <article class="card span-4 project-tile theme-ui spotlight-card anim-in" style="--delay: 250ms;" data-category="ui" data-open-drawer="ui" tabindex="0" role="button" aria-label="Inspect E-Commerce UI Automation">
+          <div class="tile-preview visual-ui" aria-hidden="true">
+            <div class="preview-row">
+              <span class="mono preview-cmd">decathlon.in</span>
+              <span class="mono pass-pill">9 / 9 POM</span>
+            </div>
+            <div class="preview-sub mono">
+              <span>Search &middot; Filters &middot; Sort</span>
+              <span class="preview-check">&#10003; Headless CI</span>
+            </div>
+          </div>
           <div class="tile-top">
-            <span class="mono domain-tag">UI &middot; Selenium</span>
-            <span class="mono arrow-cue">&rarr;</span>
+            <span class="domain-tag tag-ui">UI &middot; Selenium</span>
+            <span class="arrow-cue">&rarr;</span>
           </div>
           <h3>E-Commerce UI Automation</h3>
           <p class="tile-desc">
             Page Object Model suite for 9 Decathlon India discovery scenarios with ThreadLocal drivers, failure screenshots, and headless Chrome CI.
           </p>
-          <div class="tag-row mono">
+          <div class="tag-row">
             <span>Selenium</span>
             <span>POM</span>
             <span>TestNG</span>
             <span>ExtentReports</span>
           </div>
           <div class="tile-foot">
-            <span class="inspect-link mono">Inspect architecture</span>
-            <a href="https://github.com/sksharma903231/ecommerce-ui-automation" target="_blank" rel="noopener" class="ext-link mono" data-stop-drawer>Repo &#8599;</a>
+            <span class="inspect-link">Inspect architecture</span>
+            <a href="https://github.com/sksharma903231/ecommerce-ui-automation" target="_blank" rel="noopener" class="ext-link" data-stop-drawer>Repo &#8599;</a>
           </div>
         </article>
 
-        <article class="card span-4 project-tile" data-category="linux" data-open-drawer="linux" tabindex="0" role="button" aria-label="Inspect Linux System Utilities">
+        <!-- Project 3: Linux -->
+        <article class="card span-4 project-tile theme-linux spotlight-card anim-in" style="--delay: 300ms;" data-category="linux" data-open-drawer="linux" tabindex="0" role="button" aria-label="Inspect Linux System Utilities">
+          <div class="tile-preview visual-linux" aria-hidden="true">
+            <div class="preview-row">
+              <span class="mono preview-cmd">$ ./tests/test-utilities.sh</span>
+              <span class="mono pass-pill">Exit 0</span>
+            </div>
+            <div class="preview-sub mono">
+              <span>bash -n &middot; 4 scripts</span>
+              <span class="preview-check">&#10003; ShellCheck</span>
+            </div>
+          </div>
           <div class="tile-top">
-            <span class="mono domain-tag">Linux &middot; Bash</span>
-            <span class="mono arrow-cue">&rarr;</span>
+            <span class="domain-tag tag-linux">Linux &middot; Bash</span>
+            <span class="arrow-cue">&rarr;</span>
           </div>
           <h3>Linux System Utilities</h3>
           <p class="tile-desc">
             Bash diagnostics for memory/disk health alerts, log severity parsing, test command output capture &amp; process checks, verified with ShellCheck.
           </p>
-          <div class="tag-row mono">
+          <div class="tag-row">
             <span>Bash</span>
             <span>ShellCheck</span>
             <span>GNU/Linux</span>
             <span>GitHub Actions</span>
           </div>
           <div class="tile-foot">
-            <span class="inspect-link mono">Inspect architecture</span>
-            <a href="https://github.com/sksharma903231/linux-system-utilities" target="_blank" rel="noopener" class="ext-link mono" data-stop-drawer>Repo &#8599;</a>
+            <span class="inspect-link">Inspect architecture</span>
+            <a href="https://github.com/sksharma903231/linux-system-utilities" target="_blank" rel="noopener" class="ext-link" data-stop-drawer>Repo &#8599;</a>
           </div>
         </article>
       </div>
@@ -235,23 +356,43 @@
     <!-- Row 4: Technical Stack Matrix -->
     <section id="stack" class="section-block" aria-label="Technical Stack">
       <div class="section-bar">
-        <h2 class="section-label mono">Technical Stack</h2>
+        <h2 class="section-label">Technical Stack</h2>
       </div>
       <div class="bento-grid">
-        <div class="card span-3 stack-tile">
-          <h3>UI Automation</h3>
+        <div class="card span-3 stack-tile spotlight-card">
+          <div class="stack-head">
+            <span class="stack-icon icon-amber" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            <h3>UI Automation</h3>
+          </div>
           <p>Java, Selenium WebDriver, TestNG, Page Object Model, XPath, Cross-Browser</p>
         </div>
-        <div class="card span-3 stack-tile">
-          <h3>API &amp; Data</h3>
+        <div class="card span-3 stack-tile spotlight-card">
+          <div class="stack-head">
+            <span class="stack-icon icon-blue" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+            <h3>API &amp; Data</h3>
+          </div>
           <p>REST Assured, JSON Schema, Jackson, Postman, SQL</p>
         </div>
-        <div class="card span-3 stack-tile">
-          <h3>CI/CD &amp; Tooling</h3>
+        <div class="card span-3 stack-tile spotlight-card">
+          <div class="stack-head">
+            <span class="stack-icon icon-teal" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+            </span>
+            <h3>CI/CD &amp; Tooling</h3>
+          </div>
           <p>Git, GitHub, Maven, Azure DevOps Pipelines, GitHub Actions, Eclipse</p>
         </div>
-        <div class="card span-3 stack-tile">
-          <h3>QA &amp; Systems</h3>
+        <div class="card span-3 stack-tile spotlight-card">
+          <div class="stack-head">
+            <span class="stack-icon icon-slate" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </span>
+            <h3>QA &amp; Systems</h3>
+          </div>
           <p>Regression &amp; Smoke, Jira, Azure Test Plans, Allure, ExtentReports, Linux, Bash</p>
         </div>
       </div>
@@ -259,9 +400,9 @@
 
     <!-- Row 5: Contact Strip -->
     <section id="contact" class="bento-grid" aria-label="Contact">
-      <div class="card span-12 contact-strip">
+      <div class="card span-12 contact-strip spotlight-card">
         <div class="contact-left">
-          <span class="card-kicker mono">Contact</span>
+          <span class="card-kicker-inline">Contact</span>
           <p>Available for QA Automation &amp; SDET opportunities across India or with relocation support.</p>
         </div>
         <div class="contact-actions">
@@ -278,7 +419,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Sumit Kumar Sharma &middot; Hyderabad, India</span>
-      <span class="mono">Static HTML / CSS / JS</span>
+      <span class="footer-note">Built with HTML, CSS &amp; Vanilla JS</span>
     </div>
   </footer>
 
@@ -287,10 +428,10 @@
   <aside id="case-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
     <div class="drawer-header">
       <div>
-        <span id="drawer-kicker" class="mono drawer-kicker"></span>
+        <span id="drawer-kicker" class="drawer-kicker"></span>
         <h2 id="drawer-title"></h2>
       </div>
-      <button type="button" id="drawer-close" class="drawer-close mono" aria-label="Close details panel">&times; Close</button>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close details panel">&times; Close</button>
     </div>
 
     <div class="drawer-tabs" role="tablist" aria-label="Case study sections">
